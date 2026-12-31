@@ -1,0 +1,32 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "../../lib/utils"
+import { Progress as ProgressPrimitive } from "radix-ui"
+
+// MEASURED on native percent fields shown as a bar: 12px, fully round, 5% black track, green #048a0e fill.
+// GUESS: 0.3s motion. For coloured segments use ProgressBar.
+function Progress({
+  className,
+  value,
+  ...props
+}: React.ComponentProps<typeof ProgressPrimitive.Root>) {
+  return (
+    <ProgressPrimitive.Root
+      data-slot="progress"
+      className={cn(
+        "relative h-3 w-full overflow-hidden rounded-full bg-black/5",
+        className
+      )}
+      {...props}
+    >
+      <ProgressPrimitive.Indicator
+        data-slot="progress-indicator"
+        className="h-full w-full flex-1 rounded-full bg-choice-green-bright transition-transform duration-300 ease-in-out"
+        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
+      />
+    </ProgressPrimitive.Root>
+  )
+}
+
+export { Progress }

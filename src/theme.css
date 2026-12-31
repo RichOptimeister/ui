@@ -1,0 +1,231 @@
+/*
+ * The theme: colours, type scale, sizes, shadows and motion. Load it after Tailwind.
+ * Every value here is MEASURED in live Airtable unless a comment says GUESS.
+ */
+@import "tw-animate-css"; /* animate-in, fade-in-0, zoom-in-95: used by everything that pops up */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* ---------- Type ---------- */
+  --font-sans: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --font-display: "Inter Display", "Inter Variable", Inter, -apple-system, system-ui, sans-serif; /* headings, see @layer base */
+
+  --text-caption: 11px;          --text-caption--line-height: 18px;
+  --text-axis: 12px;             --text-axis--line-height: 18px;
+  --text-body: 13px;             --text-body--line-height: 19.5px;
+  --text-label: 13px;            --text-label--line-height: 15px;     --text-label--font-weight: 500;
+  --text-subtitle: 15px;         --text-subtitle--line-height: 18.75px;
+  --text-element-title: 15px;    --text-element-title--line-height: 18.75px; --text-element-title--font-weight: 500;
+  --text-card-title: 16px;       --text-card-title--line-height: 24px; --text-card-title--font-weight: 500;
+  --text-section-title: 17px;    --text-section-title--line-height: 25.5px; --text-section-title--font-weight: 675; --text-section-title--letter-spacing: -0.16px;
+  --text-record-title: 31px;     --text-record-title--line-height: 46.5px; --text-record-title--font-weight: 675; --text-record-title--letter-spacing: -0.16px;
+  --text-record-title-sm: 21px;  --text-record-title-sm--line-height: 31.5px; --text-record-title-sm--font-weight: 675; --text-record-title-sm--letter-spacing: -0.16px;
+  --text-page-heading: 31px;     --text-page-heading--line-height: 38.75px; --text-page-heading--font-weight: 675; --text-page-heading--letter-spacing: -0.16px;
+  --text-number-display: 40px;   --text-number-display--line-height: 40px; --text-number-display--font-weight: 500;
+
+  /* ---------- Core colours ---------- */
+  --color-canvas: #ffffff;
+  --color-ink: #1d1f25;
+  --color-ink-secondary: #41454d;
+  --color-ink-subtle: #535965;
+  --color-ink-muted: #616670;
+  --color-ink-placeholder: #91959c;      /* ~3:1, placeholders only */
+  --color-on-dark: #ffffff;
+  --color-hairline: rgba(0, 0, 0, 0.1);
+  --color-hover: rgba(0, 0, 0, 0.05);    /* row, menu and toolbar hover */
+  --color-row-hover: rgba(0, 0, 0, 0.04);/* list row hover (ListRow spec) */
+  --color-menu-hover: #f2f2f2;           /* Menu spec */
+  --color-menu-pressed: #e6e6e6;         /* Menu spec */
+  --color-surface-subtle: #f6f8fc;
+  --color-stack-header: #e5e9f0;
+  --color-grid-line: #d1d1d1;
+  --color-grid-row-rule: #dde1e3;
+  --color-link-chip: #e9eef9;
+  --color-link-chip-grid: #e8ecf8;
+  --color-avatar: #dde1e6;
+  --color-collaborator: #f2f4f8;
+  --color-checkbox-outline: #91959c;
+  --color-rating-empty: #dadee6;
+
+  --color-action-primary: #1d1f25;
+  --color-action-primary-hover: #31353e;  /* GUESS: measured once, role assumed */
+  --color-focus: #166ee1;
+  --color-danger: #dc043b;
+  --color-interface-accent: #01ddd5;
+
+  /* Alert bars (Alert spec) */
+  --color-alert-info: #166ee1;
+  --color-alert-success: #1a9b50;
+  --color-alert-warning: #f5a623;
+  --color-alert-error: #d54401;
+
+  /* ---------- Status badges ---------- */
+  --color-status-draft: #c4c7cd;
+  --color-status-ready: #ffe0cc;
+  --color-status-released: #c4ecff;
+  --color-status-acknowledged: #cff5d1;
+  --color-status-partial: #9ae095;
+  --color-status-attention: #ffba05;
+  --color-status-shipped: #048a0e;
+  --color-status-delivered: #006400;
+  --color-status-deferred: #616670;
+
+  /* ---------- Chart palette (series order: blue, yellow, cyan, pink, green, purple) ---------- */
+  --color-chart-blue: #4787cd;
+  --color-chart-yellow: #fac235;
+  --color-chart-cyan: #46bfdd;
+  --color-chart-pink: #ec4f76;
+  --color-chart-green: #6ec764;
+  --color-chart-purple: #ad7fe1;
+
+  /* ---------- Spacing / sizes ---------- */
+  --spacing-pill: 22px;
+  --spacing-button: 28px;
+  --spacing-field: 32px;
+  --spacing-row: 38px;
+  --spacing-menu-row: 34px;
+
+  /* ---------- Radius ---------- */
+  --radius-chip: 3px;
+  --radius-xs: 4px;
+  --radius-control: 6px;
+  --radius-pill-sm: 11px;
+
+  /* ---------- Shadows (Airtable draws borders with shadows) ---------- */
+  --shadow-field: rgba(0,0,0,0.32) 0 0 1px 0, rgba(0,0,0,0.08) 0 0 2px 0, rgba(0,0,0,0.08) 0 1px 3px 0;
+  --shadow-field-hover: rgba(0,0,0,0.32) 0 0 1px 0, rgba(0,0,0,0.11) 0 0 3px 0, rgba(0,0,0,0.12) 0 1px 4px 0;
+  --shadow-checkbox: rgba(0,0,0,0.08) 0 0 2px 0, rgba(0,0,0,0.08) 0 1px 3px 0;
+  --shadow-popover: rgba(0,0,0,0.24) 0 0 1px 0, rgba(0,0,0,0.08) 0 0 2px 0, rgba(0,0,0,0.08) 0 2px 4px 0;
+  --shadow-popover-lg: rgba(0,0,0,0.24) 0 0 1px 0, rgba(0,0,0,0.16) 0 0 2px 0, rgba(0,0,0,0.06) 0 3px 4px 0, rgba(0,0,0,0.06) 0 6px 8px 0, rgba(0,0,0,0.08) 0 12px 16px 0, rgba(0,0,0,0.06) 0 18px 32px 0;
+  --shadow-card-hover: rgba(0,0,0,0.48) 0 0 1px 0, rgba(0,0,0,0.08) 0 0 2px 0, rgba(0,0,0,0.12) 0 2px 4px 0, rgba(0,0,0,0.08) 0 2px 8px 0;
+  --shadow-menu: rgba(0,0,0,0.24) 0 0 1px 0, rgba(0,0,0,0.16) 0 0 2px 0, rgba(0,0,0,0.06) 0 3px 4px 0, rgba(0,0,0,0.06) 0 6px 8px 0, rgba(0,0,0,0.08) 0 12px 16px 0, rgba(0,0,0,0.06) 0 18px 32px 0; /* same as popover-lg, MEASURED on native menus */
+  --shadow-panel: rgba(0,0,0,0.16) 0 4px 24px 0;
+  --shadow-focus: rgb(22,110,225) 0 0 0 1px inset, rgb(22,110,225) 0 0 0 1px;
+  --shadow-focus-danger: rgb(220,4,59) 0 0 0 1px inset, rgb(220,4,59) 0 0 0 1px; /* GUESS: error ring = focus recipe in danger red */
+  --shadow-selected-cell: rgb(22,110,225) 0 0 0 2px;
+
+  /* ---------- Motion ---------- */
+  --ease-airtable: ease-in;
+  --animate-popup-in: popup-in 0.24s cubic-bezier(.34, 1.3, .64, 1);
+  --animate-fade-in: fade-in 0.1s ease-out;
+  --animate-menu-in: menu-in 0.12s ease-out;
+  --animate-shimmer: shimmer 1.2s linear infinite;
+
+  @keyframes popup-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+}
+
+/*
+ * Select / multi-select choice colours: all 40, MEASURED.
+ * Class names: bg-choice-{hue}-{tier}, tier = light2 | light1 | bright | dark1.
+ * Prefer the <ChoicePill color="blueLight2"> component, which also picks the text colour.
+ */
+@theme {
+  --color-choice-blue-light2: #d1e2ff;   --color-choice-blue-light1: #a0c6ff;   --color-choice-blue-bright: #166ee1;   --color-choice-blue-dark1: #0d52ac;
+  --color-choice-cyan-light2: #c4ecff;   --color-choice-cyan-light1: #88dbff;   --color-choice-cyan-bright: #39caff;   --color-choice-cyan-dark1: #0f68a2;
+  --color-choice-teal-light2: #c1f5f0;   --color-choice-teal-light1: #74ebe1;   --color-choice-teal-bright: #01ddd5;   --color-choice-teal-dark1: #17726e;
+  --color-choice-green-light2: #cff5d1;  --color-choice-green-light1: #9ae095;  --color-choice-green-bright: #048a0e;  --color-choice-green-dark1: #006400;
+  --color-choice-yellow-light2: #ffeab6; --color-choice-yellow-light1: #ffd66b; --color-choice-yellow-bright: #ffba05; --color-choice-yellow-dark1: #af6002;
+  --color-choice-orange-light2: #ffe0cc; --color-choice-orange-light1: #ffb68e; --color-choice-orange-bright: #d54401; --color-choice-orange-dark1: #aa2d00;
+  --color-choice-red-light2: #ffd4e0;    --color-choice-red-light1: #ffa6c1;    --color-choice-red-bright: #dc043b;    --color-choice-red-dark1: #b10f41;
+  --color-choice-pink-light2: #fad2fc;   --color-choice-pink-light1: #f797ef;   --color-choice-pink-bright: #dd04a8;   --color-choice-pink-dark1: #ab0a83;
+  --color-choice-purple-light2: #e0dafd; --color-choice-purple-light1: #bfaefc; --color-choice-purple-bright: #7c37ef; --color-choice-purple-dark1: #6231ae;
+  --color-choice-gray-light2: #e5e9f0;   --color-choice-gray-light1: #c4c7cd;   --color-choice-gray-bright: #616670;   --color-choice-gray-dark1: #41454d;
+}
+
+/*
+ * General names (primary, muted, border...) with the same values as the tokens above. Some components use these.
+ */
+:root {
+  --radius: 6px;
+  --background: #ffffff;
+  --foreground: #1d1f25;
+  --card: #ffffff;
+  --card-foreground: #1d1f25;
+  --popover: #ffffff;
+  --popover-foreground: #1d1f25;
+  --primary: #1d1f25;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #1d1f25;
+  --muted: #f6f8fc;
+  --muted-foreground: #616670;
+  --accent: rgba(0, 0, 0, 0.05);
+  --accent-foreground: #1d1f25;
+  --destructive: #dc043b;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: rgba(0, 0, 0, 0.1);
+  --ring: #166ee1;
+  --chart-1: #4787cd;
+  --chart-2: #fac235;
+  --chart-3: #46bfdd;
+  --chart-4: #ec4f76;
+  --chart-5: #6ec764;
+  /* Sidebar: GUESS. Airtable's own nav is the interface's accent colour; this is the neutral base-sidebar look. */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1d1f25;
+  --sidebar-primary: #1d1f25;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(0, 0, 0, 0.05);
+  --sidebar-accent-foreground: #1d1f25;
+  --sidebar-border: rgba(0, 0, 0, 0.1);
+  --sidebar-ring: #166ee1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: 3px;
+  --radius-md: var(--radius);
+  --radius-lg: 12px; /* Airtable docs: modals. Not measured natively. */
+}
+
+@layer base {
+  * { border-color: var(--color-hairline); }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 19.5px;
+    -webkit-font-smoothing: auto; /* native pages don't use antialiased: it makes 500 look like 400 on macOS */
+  }
+  /* Native headings are Inter Display. Load it with `@fontsource-variable/inter/opsz.css` (or your own Inter);
+     without it they fall back to the system font. */
+  .text-section-title, .text-record-title, .text-record-title-sm, .text-page-heading {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 32;
+  }
+}

@@ -1,0 +1,5 @@
+/* Styles of the gallery */
+@import "tailwindcss";
+@import "../src/theme.css";
+@import "@fontsource-variable/inter/opsz.css"; /* Inter Display, for headings */
+@source "../src";

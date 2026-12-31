@@ -1,0 +1,31 @@
+name: Pull request
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  gallery:
+    name: Gallery
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run gallery:build # checks the types first
+      - run: mv dist/index.html dist/gallery.html
+      - uses: actions/upload-artifact@v7
+        id: gallery
+        with:
+          path: dist/gallery.html
+          archive: false
+      - run: echo "[Open the gallery of this pull request]($URL)" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          URL: ${{ steps.gallery.outputs.artifact-url }}
