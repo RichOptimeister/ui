@@ -14,7 +14,7 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
       data-slot="checkbox"
       className={cn(
         "peer grid size-4 shrink-0 place-content-center rounded-chip border border-checkbox-outline bg-canvas shadow-checkbox outline-none",
-        "transition-colors duration-[85ms] ease-in hover:border-ink-muted",
+        "transition-colors duration-85 ease-in hover:border-ink-muted",
         "data-[state=checked]:border-focus data-[state=checked]:bg-focus data-[state=checked]:text-on-dark data-[state=checked]:shadow-none",
         "data-[state=indeterminate]:border-focus data-[state=indeterminate]:bg-focus data-[state=indeterminate]:text-on-dark data-[state=indeterminate]:shadow-none",
         "hover:data-[state=checked]:border-[#0d52ac] hover:data-[state=checked]:bg-[#0d52ac]", // GUESS: hover fill = blueDark1

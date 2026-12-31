@@ -158,7 +158,7 @@ function ActivityPanel({
       </div>
       {onComment && (
         <form className="shrink-0 border-t border-hairline px-[72px] py-3 max-sm:px-4" onSubmit={(e) => { e.preventDefault(); send() }}>
-          <textarea ref={box} rows={1} aria-label="Leave a comment" placeholder="Leave a comment" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send() } }} className="block max-h-32 w-full resize-none field-sizing-content bg-transparent py-1.5 leading-[18px] outline-none placeholder:text-ink-muted" />
+          <textarea ref={box} rows={1} aria-label="Leave a comment" placeholder="Leave a comment" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send() } }} className="block max-h-32 w-full resize-none [field-sizing:content] bg-transparent py-1.5 leading-[18px] outline-none placeholder:text-ink-muted" />
           <div className="mt-1 flex items-center gap-0.5">
             {onAttach && <FileButton multiple variant="ghost" size="icon" aria-label="Attach files" className={cn(tool, "-ml-1.5")} onFiles={onAttach}><PaperclipIcon /></FileButton>}
             {people.length > 0 && (

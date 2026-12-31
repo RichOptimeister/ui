@@ -11,7 +11,7 @@ The goal is that nobody can tell a component from Airtable's own.
 
 ## Theme values
 
-Every value is in `src/theme.css`. Use its class names, and add no colours. These are the ones you need most:
+Every value is in `src/theme.cjs`. Use its class names, and add no colours. These are the ones you need most:
 
 | For | Class names |
 | --- | --- |
@@ -27,7 +27,7 @@ Every value is in `src/theme.css`. Use its class names, and add no colours. Thes
 | Corners | `rounded-control` (6px), `rounded-chip` (3px) |
 | Select options | `ChoicePill` from `badge.tsx`, with one of Airtable's 40 colours |
 
-If you need a new text size, shadow or corner, add it to `src/theme.css` and to the lists in `src/lib/utils.ts`. Otherwise `cn()` drops
+If you need a new text size, shadow or corner, add it to `src/theme.cjs` and to the lists in `src/lib/utils.ts`. Otherwise `cn()` drops
 the class.
 
 There is no dark theme, because Airtable has none on interface pages.
@@ -38,6 +38,8 @@ There is no dark theme, because Airtable has none on interface pages.
 - One component per file, in lowercase with dashes: `src/components/ui/status-stepper.tsx`. Use named exports, and keep existing export
   names and props working.
 - Import library files with a relative path, such as `./button` or `../../lib/utils`. People copy the files, so an alias would break.
+- Use Tailwind 3 class names, because that is the version in Airtable's projects. Classes from Tailwind 4, such as `data-open:flex`, do
+  nothing there. Write `data-[state=open]:flex`.
 - Avoid new npm packages. If you do need one, add it to `dependencies` and to the install line in the README.
 - Start the file with `"use client"` if it uses hooks, event handlers or icons. Icons come from `@phosphor-icons/react`.
 - Everything works with the keyboard, and icon-only buttons have an `aria-label`.

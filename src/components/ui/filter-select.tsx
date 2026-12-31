@@ -49,7 +49,7 @@ function FilterSelect({
           data-slot="filter-select"
           className={cn(
             "flex h-7 max-w-[320px] shrink-0 items-center rounded-control bg-canvas px-2 text-body text-ink shadow-field outline-none",
-            "transition-shadow duration-[85ms] ease-in hover:shadow-field-hover focus-visible:shadow-focus data-[state=open]:shadow-focus",
+            "transition-shadow duration-85 ease-in hover:shadow-field-hover focus-visible:shadow-focus data-[state=open]:shadow-focus",
             className
           )}
         >

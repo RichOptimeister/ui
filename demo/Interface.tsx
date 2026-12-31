@@ -126,7 +126,7 @@ export function Interface({ initial = "grid", nav = true }: { initial?: Page; na
         </InterfaceNav>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
-        {nav && <select aria-label="Page" value={page} onChange={(e) => setPage(e.target.value as Page)} className="h-10 border-b border-hairline px-4 md:hidden">{Object.entries(pages).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>}
+        {nav && <select aria-label="Page" value={page} onChange={(e) => setPage(e.target.value as Page)} className="h-10 border-b border-hairline bg-transparent px-4 md:hidden">{Object.entries(pages).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>}
         {!["review", "form", "dashboard", "record"].includes(page) && (
           <PageHeader
             parent="Component lab" title={nav ? pages[page] : `Native ${page === "gantt" ? "Gantt" : pages[page].toLowerCase()}`} toolbar={tools}
@@ -189,7 +189,7 @@ export function Interface({ initial = "grid", nav = true }: { initial?: Page; na
                   <ChartCard className="lg:col-span-2" title="Projects by status"><PieChart donut data={rows(f.status, null)} nameLabel="Status" valueLabel="Projects" /></ChartCard>
                   <ChartCard className="lg:col-span-3" title="Projects by phase"><PieChart data={rows(f.phase, null)} nameLabel="Phase" valueLabel="Projects" /></ChartCard>
                   <ChartCard className="lg:col-span-3" title="Budget by priority"><ScatterChart data={groupRecords(records, { fieldId: "priority", descending: false }, [f.priority]).map((g) => ({ x: Number(g.value), y: g.records.reduce((n, r) => n + Number(r.fields.budget), 0) / g.records.length }))} format={euro} xLabel="Priority" valueLabel="Budget" /></ChartCard>
-                  <ChartCard className="h-auto pb-12 lg:col-span-6 *:last:p-0" title="Budget by phase and status" actions={<Button size="icon" aria-label="Open"><ArrowUpRightIcon /></Button>}><PivotTable records={records} rowField={f.phase} columnField={f.status} valueField={f.budget} /></ChartCard>
+                  <ChartCard className="h-auto pb-12 lg:col-span-6 [&>:last-child]:p-0" title="Budget by phase and status" actions={<Button size="icon" aria-label="Open"><ArrowUpRightIcon /></Button>}><PivotTable records={records} rowField={f.phase} columnField={f.status} valueField={f.budget} /></ChartCard>
                 </div>
               </div>
             </div>

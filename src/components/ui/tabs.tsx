@@ -36,7 +36,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
       data-slot="tabs-trigger"
       className={cn(
         "relative inline-flex items-center whitespace-nowrap text-body text-ink-muted outline-none",
-        "transition-colors duration-[85ms] ease-in hover:text-ink",
+        "transition-colors duration-85 ease-in hover:text-ink",
         "data-[state=active]:font-semibold data-[state=active]:text-ink",
         "focus-visible:rounded-xs focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-40",
         variant === "underline"

@@ -181,7 +181,7 @@ function ListView({
           onBlur={() => { clearTimeout(leave.current); leave.current = setTimeout(() => setFocused(null), 30) }}
           onKeyDown={(e) => { if (e.key === "Enter" && e.target === e.currentTarget) onOpen?.(r.id) }}
           onClick={(e) => { if (e.currentTarget.contains(e.target as Node) && !(e.target as Element).closest("button,input,a,[role=combobox],[role=radiogroup],[data-lead]")) onOpen?.(r.id) }}
-          className={cn("outline-none", onOpen && "cursor-pointer", "focus-visible:[&>div:first-child]:shadow-focus")}
+          className={cn("outline-none", onOpen && "cursor-pointer", "[&:focus-visible>div:first-child]:shadow-focus")}
         >
           <div className={cn("flex", fill)} style={{ height }}>
             <div className={cn("sticky left-0 z-[2] flex shrink-0", fill)} style={{ width: frozen }}>
@@ -201,7 +201,7 @@ function ListView({
 
   return (
     <div ref={box} data-slot="list-view" style={Object.fromEntries(fields.map((f) => [variable(f.id), `${width(f.id)}px`])) as React.CSSProperties} className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col bg-canvas text-body leading-[18px] text-ink", className)}>
-      <div ref={scroller} onScroll={(e) => setScrolled(e.currentTarget.scrollLeft > 0)} role="table" aria-label="Records" className="@container min-h-0 flex-1 overflow-auto [container-type:inline-size]">
+      <div ref={scroller} onScroll={(e) => setScrolled(e.currentTarget.scrollLeft > 0)} role="table" aria-label="Records" className="[container-type:inline-size] min-h-0 flex-1 overflow-auto [container-type:inline-size]">
         <div className="min-w-max pb-4">
           {groups.map((g) => {
             const closed = folded.includes(g.key)

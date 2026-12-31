@@ -54,7 +54,7 @@ export function App() {
       <main className="mx-auto flex max-w-[1000px] flex-col gap-8 px-6 py-8">
         <header className="flex flex-col gap-1">
           <h1 className="text-page-heading">Airtable Native UI</h1>
-          <p className="text-subtitle text-ink-muted">React, Tailwind v4 and Radix. Airtable originals first, then the extended set. Every value is from the measured specs unless the source marks it GUESS.</p>
+          <p className="text-subtitle text-ink-muted">React, Tailwind 3 and Radix. Airtable originals first, then the extended set. Every value is from the measured specs unless the source marks it GUESS.</p>
         </header>
 
         <Section title="Button">

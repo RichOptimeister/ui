@@ -66,7 +66,7 @@ function DateField({
           ref={field}
           data-slot="date-field"
           className={cn(
-            "flex h-8 w-full items-center rounded-control bg-canvas px-2 shadow-field transition-shadow duration-[85ms] ease-in hover:shadow-field-hover focus-within:shadow-focus hover:focus-within:shadow-focus",
+            "flex h-8 w-full items-center rounded-control bg-canvas px-2 shadow-field transition-shadow duration-85 ease-in hover:shadow-field-hover focus-within:shadow-focus hover:focus-within:shadow-focus",
             disabled && "pointer-events-none opacity-40",
             className
           )}

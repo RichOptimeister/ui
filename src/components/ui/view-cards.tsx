@@ -34,7 +34,7 @@ function KanbanCard({ title, cover, className, children, ...props }: Omit<React.
     <div
       data-slot="kanban-card"
       tabIndex={0}
-      className={cn("mb-3 w-full cursor-pointer rounded-control bg-canvas p-2 text-body text-ink shadow-popover outline-none transition-shadow duration-[85ms] ease-in hover:shadow-card-hover focus-visible:shadow-focus", className)}
+      className={cn("mb-3 w-full cursor-pointer rounded-control bg-canvas p-2 text-body text-ink shadow-popover outline-none transition-shadow duration-85 ease-in hover:shadow-card-hover focus-visible:shadow-focus", className)}
       {...props}
     >
       {cover && <div className="mb-1.5 h-[180px] overflow-hidden rounded-control border border-hairline bg-collaborator [&_img]:size-full [&_img]:object-cover">{cover}</div>}
@@ -64,12 +64,12 @@ function GalleryCard({
   const [shown, setShown] = React.useState(0)
   const at = Math.min(shown, Math.max(0, covers.length - 1))
   const step = (e: React.MouseEvent, n: number) => { e.stopPropagation(); setShown((at + n + covers.length) % covers.length) }
-  const arrow = "absolute top-1/2 grid size-6 -translate-y-1/2 cursor-pointer place-content-center rounded-full bg-white/50 opacity-0 outline-none transition-opacity duration-[85ms] hover:bg-white/80 focus-visible:opacity-100 focus-visible:shadow-focus group-hover:opacity-100"
+  const arrow = "absolute top-1/2 grid size-6 -translate-y-1/2 cursor-pointer place-content-center rounded-full bg-white/50 opacity-0 outline-none transition-opacity duration-85 hover:bg-white/80 focus-visible:opacity-100 focus-visible:shadow-focus group-hover:opacity-100"
   return (
     <div
       data-slot="gallery-card"
       tabIndex={0}
-      className={cn("w-full cursor-pointer overflow-hidden rounded-control bg-canvas text-body text-ink shadow-popover outline-none transition-shadow duration-[85ms] ease-in hover:shadow-card-hover focus-visible:shadow-focus", className)}
+      className={cn("w-full cursor-pointer overflow-hidden rounded-control bg-canvas text-body text-ink shadow-popover outline-none transition-shadow duration-85 ease-in hover:shadow-card-hover focus-visible:shadow-focus", className)}
       {...props}
     >
       {cover !== undefined && (

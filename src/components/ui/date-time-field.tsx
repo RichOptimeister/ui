@@ -76,7 +76,7 @@ function DateTimeField({
 }: { value?: Date; onValueChange: (d: Date | undefined) => void; format?: React.ComponentProps<typeof DateField>["format"]; clock?: 12 | 24; step?: number; disabled?: boolean; className?: string; id?: string }) {
   const at = (day: Date, minutes: number) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), 0, minutes)
   return (
-    <div data-slot="date-time-field" className={cn("flex h-8 w-full max-w-[302px] items-center rounded-control bg-canvas shadow-field transition-shadow duration-[85ms] ease-in hover:shadow-field-hover focus-within:shadow-focus hover:focus-within:shadow-focus", disabled && "pointer-events-none opacity-40", className)}>
+    <div data-slot="date-time-field" className={cn("flex h-8 w-full max-w-[302px] items-center rounded-control bg-canvas shadow-field transition-shadow duration-85 ease-in hover:shadow-field-hover focus-within:shadow-focus hover:focus-within:shadow-focus", disabled && "pointer-events-none opacity-40", className)}>
       <DateField
         id={id} value={value} format={format} disabled={disabled} className="w-[196px] shrink bg-transparent shadow-none hover:shadow-none focus-within:shadow-none hover:focus-within:shadow-none"
         onValueChange={(d) => onValueChange(d && at(d, value ? value.getHours() * 60 + value.getMinutes() : 0))}

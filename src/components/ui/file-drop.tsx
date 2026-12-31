@@ -18,7 +18,7 @@ function FileDrop({ onFiles, accept, multiple = true, disabled, children = "Drop
       onDragOver={(e) => { e.preventDefault(); if (!disabled) setOver(true) }}
       onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); if (!disabled) give(e.dataTransfer.files) }}
-      className={cn("flex min-h-16 w-full cursor-pointer items-center justify-center gap-2 rounded-control bg-canvas px-3 text-center text-body text-ink-muted shadow-field transition-shadow duration-[85ms] ease-in hover:shadow-field-hover has-focus-visible:shadow-focus", over && "shadow-focus hover:shadow-focus", disabled && "pointer-events-none opacity-40", className)}
+      className={cn("flex min-h-16 w-full cursor-pointer items-center justify-center gap-2 rounded-control bg-canvas px-3 text-center text-body text-ink-muted shadow-field transition-shadow duration-85 ease-in hover:shadow-field-hover has-[:focus-visible]:shadow-focus", over && "shadow-focus hover:shadow-focus", disabled && "pointer-events-none opacity-40", className)}
     >
       <ArrowCircleDownIcon aria-hidden className="size-4 shrink-0" />{children}
       <input id={id} type="file" className="sr-only" accept={accept} multiple={multiple} disabled={disabled} onChange={(e) => { give(e.target.files); e.target.value = "" }} />

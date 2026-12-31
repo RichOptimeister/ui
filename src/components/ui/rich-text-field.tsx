@@ -138,7 +138,7 @@ function RichTextField({
       onFocus={() => setFocused(true)}
       onBlur={(e) => { if (!wrap.current?.contains(e.relatedTarget as Node)) { setFocused(false); setLink(null) } }}
     >
-      <div className={cn("relative rounded-control bg-canvas shadow-field transition-shadow duration-[85ms] ease-in hover:shadow-field-hover", focused && "shadow-focus hover:shadow-focus", disabled && "pointer-events-none opacity-40")}>
+      <div className={cn("relative rounded-control bg-canvas shadow-field transition-shadow duration-85 ease-in hover:shadow-field-hover", focused && "shadow-focus hover:shadow-focus", disabled && "pointer-events-none opacity-40")}>
         {empty && active.list === "" && placeholder && <div aria-hidden className="pointer-events-none absolute top-1 left-2 text-body leading-[23.5px] text-ink-placeholder">{placeholder}</div>}
         <div
           ref={editor} id={id} role="textbox" aria-multiline aria-label={label} contentEditable={!disabled} suppressContentEditableWarning
@@ -169,7 +169,7 @@ function RichTextField({
             <MenuPrimitive.Portal>
               <MenuPrimitive.Content align="start" sideOffset={4} onCloseAutoFocus={(e) => { e.preventDefault(); restore() }} className="z-50 w-[186px] rounded-chip bg-canvas p-3 text-body text-ink shadow-popover-lg outline-none">
                 {(Object.keys(blocks) as Block[]).map((b) => (
-                  <MenuPrimitive.Item key={b} onSelect={() => { run("formatBlock", b); save() }} className="flex h-9 cursor-pointer items-center justify-between rounded-chip px-2 outline-none data-highlighted:bg-hover">{blocks[b]}{active.block === b && <CheckIcon className="size-3.5" />}</MenuPrimitive.Item>
+                  <MenuPrimitive.Item key={b} onSelect={() => { run("formatBlock", b); save() }} className="flex h-9 cursor-pointer items-center justify-between rounded-chip px-2 outline-none data-[highlighted]:bg-hover">{blocks[b]}{active.block === b && <CheckIcon className="size-3.5" />}</MenuPrimitive.Item>
                 ))}
               </MenuPrimitive.Content>
             </MenuPrimitive.Portal>

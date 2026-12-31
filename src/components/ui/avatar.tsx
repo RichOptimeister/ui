@@ -32,7 +32,7 @@ function AvatarFallback({ className, ...props }: React.ComponentProps<typeof Ava
 
 // Overlapping avatars (collaborator lists). GUESS: 4px overlap with a 2px white ring.
 function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="avatar-group" className={cn("flex -space-x-1 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-canvas", className)} {...props} />
+  return <div data-slot="avatar-group" className={cn("flex -space-x-1 [&>[data-slot=avatar]]:ring-2 [&>[data-slot=avatar]]:ring-canvas", className)} {...props} />
 }
 
 export { AvatarGroup, Avatar, AvatarImage, AvatarFallback }

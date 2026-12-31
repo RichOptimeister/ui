@@ -7,7 +7,7 @@ import { Toggle as TogglePrimitive } from "radix-ui"
 
 const toggleVariants = cva(
   // Toolbar-button look (spec ToolbarPopover): 28px, 6px radius, hover 5% fill in 0.085s. GUESS: "on" = 8% fill + ink text.
-  "inline-flex items-center justify-center gap-1.5 rounded-control text-body text-ink-muted whitespace-nowrap transition-colors duration-[85ms] ease-in outline-none hover:bg-hover hover:text-ink focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-40 aria-invalid:shadow-focus-danger data-[state=on]:bg-black/[0.08] data-[state=on]:text-ink [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex items-center justify-center gap-1.5 rounded-control text-body text-ink-muted whitespace-nowrap transition-colors duration-85 ease-in outline-none hover:bg-hover hover:text-ink focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-40 aria-[invalid=true]:shadow-focus-danger data-[state=on]:bg-black/[0.08] data-[state=on]:text-ink [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

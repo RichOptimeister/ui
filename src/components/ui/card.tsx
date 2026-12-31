@@ -10,7 +10,7 @@ function Card({ className, interactive = false, ...props }: React.ComponentProps
       className={cn(
         "rounded-control bg-canvas text-ink",
         interactive
-          ? "cursor-pointer shadow-popover transition-shadow duration-[85ms] ease-in hover:shadow-card-hover"
+          ? "cursor-pointer shadow-popover transition-shadow duration-85 ease-in hover:shadow-card-hover"
           : "shadow-field",
         className
       )}

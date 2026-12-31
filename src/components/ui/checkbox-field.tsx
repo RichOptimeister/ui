@@ -33,7 +33,7 @@ function CheckboxField({ checked, onCheckedChange, icon = "check", color, varian
       data-slot="checkbox-field"
       onClick={() => onCheckedChange?.(!checked)}
       className={cn(
-        "grid place-content-center bg-canvas outline-none transition-shadow duration-[85ms] ease-in focus-visible:shadow-focus",
+        "grid place-content-center bg-canvas outline-none transition-shadow duration-85 ease-in focus-visible:shadow-focus",
         list
           ? "size-5 rounded-full border border-checkbox-outline aria-checked:border-transparent"
           : "size-[22px] rounded-chip shadow-field hover:shadow-field-hover disabled:shadow-[inset_0_0_0_1px_var(--color-hairline)]",

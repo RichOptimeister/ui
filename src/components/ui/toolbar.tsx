@@ -25,7 +25,7 @@ function ToolbarButton({
         data-slot="toolbar-button"
         className={cn(
           "inline-flex h-7 items-center gap-1.5 rounded-control px-2 text-body text-ink outline-none",
-          "transition-colors duration-[85ms] ease-in hover:bg-hover data-[state=open]:bg-hover focus-visible:shadow-focus",
+          "transition-colors duration-85 ease-in hover:bg-hover data-[state=open]:bg-hover focus-visible:shadow-focus",
           "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-ink-muted",
           className
         )}
