@@ -31,8 +31,8 @@ function Calendar({
       showOutsideDays={showOutsideDays}
       className={cn(
         "group/calendar relative w-fit bg-background px-8 pt-[13px] pb-3.5 text-body leading-[18px] [--cell-size:28px] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent",
-        String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
-        String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
+        String.raw`rtl:[&_.rdp-button\_next>svg]:rotate-180`,
+        String.raw`rtl:[&_.rdp-button\_previous>svg]:rotate-180`,
         className
       )}
       captionLayout={captionLayout}
@@ -70,11 +70,11 @@ function Calendar({
           defaultClassNames.dropdowns
         ),
         dropdown_root: cn(
-          "relative rounded-control shadow-field has-focus:shadow-focus",
+          "relative rounded-control shadow-field has-[:focus]:shadow-focus",
           defaultClassNames.dropdown_root
         ),
         dropdown: cn(
-          "absolute inset-0 bg-popover opacity-0",
+          "absolute inset-0 bg-canvas opacity-0",
           defaultClassNames.dropdown
         ),
         caption_label: cn(
@@ -87,31 +87,31 @@ function Calendar({
         month_grid: cn("w-full border-collapse", defaultClassNames.month_grid),
         weekdays: cn("flex", defaultClassNames.weekdays),
         weekday: cn(
-          "h-7 flex-1 text-body leading-7 font-normal text-ink opacity-75 select-none",
+          "h-7 flex-1 p-0 text-body leading-7 font-normal text-ink opacity-75 select-none",
           defaultClassNames.weekday
         ),
         week: cn("mt-0.5 flex w-full", defaultClassNames.week),
         week_number_header: cn(
-          "w-(--cell-size) select-none",
+          "w-[var(--cell-size)] p-0 select-none",
           defaultClassNames.week_number_header
         ),
         week_number: cn(
-          "text-[0.8rem] text-muted-foreground select-none",
+          "p-0 text-[0.8rem] text-muted-foreground select-none",
           defaultClassNames.week_number
         ),
         day: cn(
-          "group/day relative h-7 flex-1 px-px text-center select-none [&:last-child[data-selected=true]_button]:rounded-r-md",
+          "group/day relative h-7 flex-1 p-0 px-px text-center select-none [&:last-child[data-selected=true]_button]:rounded-r-control",
           props.showWeekNumber
-            ? "[&:nth-child(2)[data-selected=true]_button]:rounded-l-md"
-            : "[&:first-child[data-selected=true]_button]:rounded-l-md",
+            ? "[&:nth-child(2)[data-selected=true]_button]:rounded-l-control"
+            : "[&:first-child[data-selected=true]_button]:rounded-l-control",
           defaultClassNames.day
         ),
         range_start: cn(
-          "rounded-l-md bg-choice-blue-light2",
+          "rounded-l-control bg-choice-blue-light2",
           defaultClassNames.range_start
         ),
         range_middle: cn("rounded-none bg-choice-blue-light2", defaultClassNames.range_middle),
-        range_end: cn("rounded-r-md bg-choice-blue-light2", defaultClassNames.range_end),
+        range_end: cn("rounded-r-control bg-choice-blue-light2", defaultClassNames.range_end),
         today: cn(
           "[&:not([data-selected=true])_button]:bg-black/5 [&:not([data-selected=true])_button]:shadow-[inset_0_0_0_1px_var(--color-checkbox-outline)]",
           defaultClassNames.today
@@ -162,7 +162,7 @@ function Calendar({
         WeekNumber: ({ children, ...props }) => {
           return (
             <td {...props}>
-              <div className="flex size-(--cell-size) items-center justify-center text-center">
+              <div className="flex size-[var(--cell-size)] items-center justify-center text-center">
                 {children}
               </div>
             </td>
@@ -204,7 +204,7 @@ function CalendarDayButton({
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "flex h-7 w-full min-w-0 flex-col gap-1 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:shadow-focus data-[range-end=true]:rounded-control data-[range-end=true]:rounded-r-md data-[range-end=true]:bg-focus data-[range-end=true]:text-on-dark data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-choice-blue-light2 data-[range-start=true]:rounded-control data-[range-start=true]:rounded-l-md data-[range-start=true]:bg-focus data-[range-start=true]:text-on-dark data-[selected-single=true]:bg-focus data-[selected-single=true]:text-on-dark rounded-chip hover:bg-hover [&>span]:text-caption [&>span]:opacity-70",
+        "flex h-7 w-full min-w-0 flex-col gap-1 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:shadow-focus data-[range-end=true]:rounded-control data-[range-end=true]:rounded-r-control data-[range-end=true]:bg-focus data-[range-end=true]:text-on-dark data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-choice-blue-light2 data-[range-start=true]:rounded-control data-[range-start=true]:rounded-l-control data-[range-start=true]:bg-focus data-[range-start=true]:text-on-dark data-[selected-single=true]:bg-focus data-[selected-single=true]:text-on-dark rounded-chip hover:bg-hover [&>span]:text-caption [&>span]:opacity-70",
         defaultClassNames.day,
         className
       )}

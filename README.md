@@ -4,7 +4,7 @@ Open-source UI component library and design system developed by Optimeister.
 React components for building custom Airtable interfaces that look and work like Airtable itself: from buttons and fields to complete
 list, kanban, calendar and record pages. Copy them into your project, and from then on the code is yours to change.
 
-Built with React, Tailwind v4 and Radix. Not an official Airtable product.
+Built with React, Tailwind 3 (the version Airtable's starter projects use) and Radix. Not an official Airtable product.
 
 ## What's in it
 
@@ -25,29 +25,24 @@ You need an Airtable interface extension project. If you don't have one, follow
 or give your coding agent the link to this repo and ask it to follow them.
 
 **1. Copy the files.** Copy everything in `src/` into your project's `frontend/` folder and keep the folders as they are:
-`components/`, `hooks/`, `lib/` and `theme.css`.
+`components/`, `hooks/`, `lib/` and `theme.cjs`.
 
-Only need a few components? Copy `theme.css`, `lib/utils.ts` and the component's file from `components/ui/`. Also copy every file
+Only need a few components? Copy `theme.cjs`, `lib/utils.ts` and the component's file from `components/ui/`. Also copy every file
 it imports with a path that starts with `.`, and the files those import. In step 2, install the packages that these files name, plus
-`tw-animate-css` for the theme.
+`tailwindcss-animate` for the theme.
 
 **2. Install the packages.** In your project's folder:
 
 ```bash
-npm install @base-ui/react @phosphor-icons/react class-variance-authority clsx cmdk embla-carousel-react input-otp radix-ui react-day-picker react-hook-form react-resizable-panels recharts sonner tailwind-merge tw-animate-css vaul
-npm install -D tailwindcss@4 @tailwindcss/cli@4
+npm install @base-ui/react @phosphor-icons/react class-variance-authority clsx cmdk embla-carousel-react input-otp radix-ui react-day-picker react-hook-form react-resizable-panels recharts sonner tailwind-merge@2 tailwindcss-animate vaul
 ```
 
-The second line is needed because Airtable's starter projects come with Tailwind v3, and the components need v4. The versions we use
-are in [package.json](package.json).
+Keep the `@2`: newer versions of `tailwind-merge` are for Tailwind 4. The versions we use are in [package.json](package.json).
 
-**3. Load the theme.** In `frontend/style.css`, replace the three `@tailwind` lines with these. The paths start at the project's
-folder, not at `frontend/`, because that is where Airtable compiles the file.
+**3. Add the theme.** In `tailwind.config.js`, add this line right after `module.exports = {`. Leave the rest of the file as it is.
 
-```css
-@import "tailwindcss";
-@import "./frontend/theme.css";
-@config "./tailwind.config.js";
+```js
+presets: [require("./frontend/theme.cjs")],
 ```
 
 **4. Use a component.** This `frontend/index.tsx` shows the first table as a list that you can edit:
@@ -82,7 +77,7 @@ initializeBlock({ interface: () => <App /> })
 ## Good to know
 
 - Components with a tooltip, such as `IconButton`, need `<TooltipProvider>` from `components/ui/tooltip` around your app.
-- To change a colour or size, edit it in `theme.css`.
+- To change a colour or size, edit it in `theme.cjs`.
 - Large headings use the system font, because Airtable can't load the font files of Inter Display.
 - There is no dark mode.
 

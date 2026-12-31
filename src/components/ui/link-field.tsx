@@ -68,7 +68,7 @@ function LinkPickerContent({ records, value, onToggle, onCreate, searchPlacehold
             </button>
           )}
         </div>
-        <div role="listbox" className="max-h-56 min-h-0 flex-1 overflow-y-auto px-3 in-[[style*='_height:']]:max-h-none">
+        <div role="listbox" className="max-h-56 min-h-0 flex-1 overflow-y-auto px-3 [[style*='_height:']_&]:max-h-none">
           {list.length === 0 && <div className="px-[9px] py-1.5 text-body text-ink-muted">No records match.</div>}
           {list.map((r, i) => (
             <div
@@ -125,7 +125,7 @@ function LinkField({ records, value, onValueChange, onCreate, onOpen, variant = 
       <PopoverPrimitive.Anchor asChild>
       <div
         data-slot="link-field"
-        className={cn("flex min-h-8 w-full flex-wrap items-center gap-1 rounded-control bg-canvas px-2 py-[5px] shadow-field transition-shadow duration-[85ms] ease-in hover:shadow-field-hover", className)}
+        className={cn("flex min-h-8 w-full flex-wrap items-center gap-1 rounded-control bg-canvas px-2 py-[5px] shadow-field transition-shadow duration-85 ease-in hover:shadow-field-hover", className)}
       >
         {linked.map((r) => (
           <LinkChip key={r.id} variant="field" onRemove={() => toggle(r.id)}>{r.name}</LinkChip>

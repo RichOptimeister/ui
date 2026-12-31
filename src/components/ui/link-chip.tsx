@@ -21,7 +21,7 @@ function LinkChip({ variant = "default", onRemove, onOpen, className, children, 
       className={cn(
         "inline-flex h-[22px] max-w-full items-center gap-1 whitespace-nowrap rounded-chip px-1.5 text-body text-ink",
         variant === "field" ? "bg-link-chip-grid" : "bg-link-chip hover:bg-[color-mix(in_srgb,var(--color-focus)_6%,var(--color-link-chip))]",
-        onOpen && "transition-[box-shadow,background-color] duration-[85ms] ease-in has-[[data-open]:focus-visible]:shadow-focus",
+        onOpen && "transition-[box-shadow,background-color] duration-85 ease-in has-[[data-open]:focus-visible]:shadow-focus",
         className
       )}
       {...props}

@@ -268,7 +268,7 @@ function DataListRow({
               selected && "[--row-fill:color-mix(in_srgb,var(--color-focus)_8%,var(--color-canvas))]"
             )
           : cn(
-              "border-b border-hairline transition-colors duration-[85ms] ease-in",
+              "border-b border-hairline transition-colors duration-85 ease-in",
               expandable ? "min-h-[35px]" : "min-h-[33px]",
               onClick && "hover:bg-row-hover",
               selected && "bg-focus/[0.08] hover:bg-focus/[0.1]"

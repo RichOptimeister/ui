@@ -20,7 +20,7 @@ function RecordDetail({ back, title, onTitleChange, titleLabel = "Name", actions
       <div className="min-h-0 flex-1 overflow-y-auto px-[72px] pb-12 max-md:px-4">
         <header className="sticky top-0 z-10 flex items-center gap-6 border-b border-black/5 bg-canvas pt-4 pb-6">
           {onTitleChange
-            ? <input aria-label={titleLabel} value={title} onChange={(e) => onTitleChange(e.target.value)} className="h-[60px] min-w-0 flex-1 truncate rounded-control bg-canvas px-2 text-record-title shadow-field transition-shadow duration-[85ms] ease-in outline-none [font-family:var(--font-display)] hover:shadow-field-hover focus-visible:shadow-focus max-md:text-record-title-sm" />
+            ? <input aria-label={titleLabel} value={title} onChange={(e) => onTitleChange(e.target.value)} className="h-[60px] min-w-0 flex-1 truncate rounded-control bg-canvas px-2 text-record-title shadow-field transition-shadow duration-85 ease-in outline-none [font-family:var(--font-display)] hover:shadow-field-hover focus-visible:shadow-focus max-md:text-record-title-sm" />
             : <h1 className="min-w-0 flex-1 text-record-title break-words">{title}</h1>}
           {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
         </header>
@@ -42,7 +42,7 @@ function RecordDetailSection({ title, description, columns = 1, className, child
 }
 
 function RecordDetailColumn({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("flex min-w-0 flex-col gap-3 border-hairline md:px-3 md:first:pl-0 md:last:pr-0 md:not-first:border-l", className)} {...props} />
+  return <div className={cn("flex min-w-0 flex-col gap-3 border-hairline md:px-3 md:first:pl-0 md:last:pr-0 md:[&:not(:first-child)]:border-l", className)} {...props} />
 }
 
 /** Label above the field. Put an editor in it, or a <CellValue empty="–"> for a read-only value. */

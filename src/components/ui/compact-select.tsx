@@ -77,7 +77,7 @@ function CompactSelect({
           sideOffset={4}
           collisionPadding={8}
           onOpenAutoFocus={(e) => { e.preventDefault(); (searchPlaceholder ? (e.currentTarget as HTMLElement).querySelector("input") : list.current)?.focus() }}
-          className={cn("z-50 flex max-h-[min(320px,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) min-w-[186px] flex-col rounded-chip bg-canvas p-3 text-body leading-[18px] text-ink shadow-popover outline-none animate-popup-in", contentClassName)}
+          className={cn("z-50 flex max-h-[min(320px,var(--radix-popover-content-available-height))] w-[var(--radix-popover-trigger-width)] min-w-[186px] flex-col rounded-chip bg-canvas p-3 text-body leading-[18px] text-ink shadow-popover outline-none animate-popup-in", contentClassName)}
         >
           {searchPlaceholder && (
             <input

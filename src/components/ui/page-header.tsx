@@ -55,7 +55,7 @@ function PageMenu({ onPrint = () => window.print(), onPrintAll, variant = "ghost
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild><IconButton label="More" icon={<DotsThreeIcon weight="bold" />} variant={variant} className="text-ink data-[state=open]:bg-canvas data-[state=open]:shadow-field" /></DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-70">
+      <DropdownMenuContent align="end" className="w-[17.5rem]">
         {children}
         <DropdownMenuItem onSelect={() => setTimeout(onPrint, 50)}><PrinterIcon />Print this page</DropdownMenuItem>
         {onPrintAll && <DropdownMenuItem onSelect={() => setTimeout(onPrintAll, 50)}><FilesIcon />Print all records</DropdownMenuItem>}

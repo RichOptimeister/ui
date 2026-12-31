@@ -41,7 +41,7 @@ function FormPage({
 /** A titled part of the form, with a hairline above it. */
 function FormPageSection({ title, description, className, children, ...props }: Omit<React.ComponentProps<"section">, "title"> & { title?: React.ReactNode; description?: React.ReactNode }) {
   return (
-    <section data-slot="form-page-section" className={cn("flex flex-col gap-3.5 not-first:mt-8 not-first:border-t not-first:border-black/5 not-first:pt-[34px]", className)} {...props}>
+    <section data-slot="form-page-section" className={cn("flex flex-col gap-3.5 [&:not(:first-child)]:mt-8 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-black/5 [&:not(:first-child)]:pt-[34px]", className)} {...props}>
       {title && <h2 className="text-section-title">{title}</h2>}
       {description && <p className="mb-3">{description}</p>}
       {children}

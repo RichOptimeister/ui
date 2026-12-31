@@ -52,7 +52,7 @@ function PeopleField(props: PeopleFieldProps) {
     if (props.multiple) { if (p) props.onValueChange([...ids, p.id]) } else props.onValueChange(p?.id ?? null)
     setOpen(false)
   }
-  const field = "flex min-h-8 w-full items-center rounded-control bg-canvas px-2 text-body text-ink shadow-field outline-none transition-shadow duration-[85ms] ease-in hover:shadow-field-hover focus-visible:shadow-focus"
+  const field = "flex min-h-8 w-full items-center rounded-control bg-canvas px-2 text-body text-ink shadow-field outline-none transition-shadow duration-85 ease-in hover:shadow-field-hover focus-visible:shadow-focus"
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={(o) => { setOpen(o); setQuery(""); setActive(0) }}>
       {props.multiple ? (
@@ -71,7 +71,7 @@ function PeopleField(props: PeopleFieldProps) {
           align="start"
           sideOffset={4}
           collisionPadding={8}
-          className={cn("z-50 flex max-h-(--radix-popover-content-available-height) flex-col rounded-chip bg-canvas p-3 text-body leading-[18px] text-ink shadow-popover outline-none animate-popup-in", props.multiple ? "w-[274px]" : "w-(--radix-popover-trigger-width) min-w-[240px]")}
+          className={cn("z-50 flex max-h-[var(--radix-popover-content-available-height)] flex-col rounded-chip bg-canvas p-3 text-body leading-[18px] text-ink shadow-popover outline-none animate-popup-in", props.multiple ? "w-[274px]" : "w-[var(--radix-popover-trigger-width)] min-w-[240px]")}
         >
           <input
             value={query}

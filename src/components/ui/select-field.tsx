@@ -91,7 +91,7 @@ function SelectField(props: SingleProps | MultiProps) {
           }}
           className={cn(
             "flex min-h-8 w-full cursor-pointer flex-wrap items-center gap-1 rounded-control bg-canvas py-[5px] pl-2 pr-7 text-body shadow-field outline-none relative",
-            "transition-shadow duration-[85ms] ease-in hover:shadow-field-hover focus-visible:shadow-focus",
+            "transition-shadow duration-85 ease-in hover:shadow-field-hover focus-visible:shadow-focus",
             props.multiple ? "gap-2 py-1.5 data-[state=open]:shadow-field-hover" : wide ? "data-[state=open]:shadow-field-hover focus:shadow-field-hover" : "data-[state=open]:shadow-focus", // MEASURED 31 Dec 2026: 34px high once filled, 8px between pills
             plus && "gap-1 py-[5px] pr-2",
             disabled && "pointer-events-none opacity-40",
@@ -123,10 +123,10 @@ function SelectField(props: SingleProps | MultiProps) {
           sideOffset={wide ? 8 : 4}
           onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).querySelector("input")?.focus() }}
           className={cn(
-            "z-50 origin-(--radix-popover-content-transform-origin) bg-canvas outline-none animate-popup-in",
+            "z-50 origin-[var(--radix-popover-content-transform-origin)] bg-canvas outline-none animate-popup-in",
             wide
-              ? "flex min-h-[120px] w-[332px] min-w-[240px] max-w-(--radix-popover-content-available-width) max-h-(--radix-popover-content-available-height) resize flex-col overflow-hidden rounded-control pb-1.5 shadow-popover-lg"
-              : "w-(--radix-popover-trigger-width) min-w-[240px] rounded-chip p-3 shadow-popover"
+              ? "flex min-h-[120px] w-[332px] min-w-[240px] max-w-[var(--radix-popover-content-available-width)] max-h-[var(--radix-popover-content-available-height)] resize flex-col overflow-hidden rounded-control pb-1.5 shadow-popover-lg"
+              : "w-[var(--radix-popover-trigger-width)] min-w-[240px] rounded-chip p-3 shadow-popover"
           )}
         >
           {props.multiple && choices.length > 5 && selected.length > 0 && (
@@ -162,7 +162,7 @@ function SelectField(props: SingleProps | MultiProps) {
               className={cn("h-full w-full bg-transparent text-body outline-none placeholder:text-ink-muted", !wide && "px-2")}
             />
           </div>
-          <div role="listbox" aria-multiselectable={props.multiple || undefined} className={cn("overflow-y-auto", wide ? "max-h-56 min-h-0 flex-1 px-3 in-[[style*='_height:']]:max-h-none" : "max-h-[220px]")}>
+          <div role="listbox" aria-multiselectable={props.multiple || undefined} className={cn("overflow-y-auto", wide ? "max-h-56 min-h-0 flex-1 px-3 [[style*='_height:']_&]:max-h-none" : "max-h-[220px]")}>
             {filtered.length === 0 && <div className="px-2 py-2 text-body text-ink-muted">No options</div>}
             {rows.map((c, i) => {
               const isSel = c !== null && selected.includes(c.id)

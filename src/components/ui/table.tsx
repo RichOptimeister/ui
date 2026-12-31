@@ -45,7 +45,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "border-t border-hairline font-medium [&>tr]:last:border-b-0",
+        "border-t border-hairline font-medium [&>tr:last-child]:border-b-0",
         className
       )}
       {...props}
@@ -58,7 +58,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "h-[33px] border-b border-hairline transition-colors duration-[85ms] ease-in hover:bg-row-hover has-aria-expanded:bg-row-hover data-[state=selected]:bg-focus/[0.08]",
+        "h-[33px] border-b border-hairline transition-colors duration-85 ease-in hover:bg-row-hover has-[[aria-expanded=true]]:bg-row-hover data-[state=selected]:bg-focus/[0.08]",
         className
       )}
       {...props}
@@ -71,7 +71,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-7 px-2 text-left align-middle text-caption font-normal whitespace-nowrap text-ink-muted [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        "h-7 p-0 px-2 text-left align-middle text-caption font-normal whitespace-nowrap text-ink-muted [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className
       )}
       {...props}
@@ -84,7 +84,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "px-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        "p-0 px-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className
       )}
       {...props}

@@ -51,7 +51,7 @@ function InlineTitle({ value, onSave, label, placeholder = "Add a name", classNa
         }}
         className={cn(
           "-ml-2 block h-[46px] w-full rounded-control bg-transparent px-2 text-page-heading text-ink outline-none",
-          "transition-shadow duration-[85ms] ease-in placeholder:text-ink-placeholder hover:shadow-field focus-visible:shadow-focus",
+          "transition-shadow duration-85 ease-in placeholder:text-ink-placeholder hover:shadow-field focus-visible:shadow-focus",
           className
         )}
       />
@@ -75,7 +75,7 @@ function LongTextField({ value, onSave, className, ...props }: Omit<React.Compon
         onKeyDown={(e) => { if (e.key === "Escape" && draft !== null) { e.stopPropagation(); undo() } }}
         className={cn(
           "block min-h-[72px] w-full resize-none rounded-control bg-canvas px-2 py-1.5 text-body text-ink shadow-field outline-none",
-          "transition-shadow duration-[85ms] ease-in placeholder:text-ink-placeholder focus-visible:shadow-focus",
+          "transition-shadow duration-85 ease-in placeholder:text-ink-placeholder focus-visible:shadow-focus",
           onSave && "hover:shadow-field-hover",
           className
         )}

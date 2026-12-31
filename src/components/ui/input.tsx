@@ -11,9 +11,9 @@ function Input({ className, type = "text", ...props }: React.ComponentProps<"inp
       data-slot="input"
       className={cn(
         "h-8 w-full min-w-0 rounded-control bg-canvas px-2 py-1.5 text-body text-ink shadow-field outline-none",
-        "transition-shadow duration-[85ms] ease-in placeholder:text-ink-placeholder",
+        "transition-shadow duration-85 ease-in placeholder:text-ink-placeholder",
         "hover:shadow-field-hover focus-visible:shadow-focus",
-        "aria-invalid:shadow-focus-danger",
+        "aria-[invalid=true]:shadow-focus-danger",
         "disabled:cursor-not-allowed disabled:opacity-40",
         "file:border-0 file:bg-transparent file:text-body file:font-medium",
         className

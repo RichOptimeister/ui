@@ -65,7 +65,7 @@ function RecordDialogTitleField({ label, className, ...props }: React.ComponentP
   return (
     <div className="border-b border-black/5 pb-8">
       <label htmlFor={id} className="block leading-[13px] opacity-75">{label}</label>
-      <input id={id} autoComplete="off" className={cn("mt-1.5 h-11 w-full rounded-control bg-canvas px-3 text-subtitle shadow-field outline-none transition-shadow duration-[85ms] ease-in hover:shadow-field-hover focus:shadow-focus", className)} {...props} />
+      <input id={id} autoComplete="off" className={cn("mt-1.5 h-11 w-full rounded-control bg-canvas px-3 text-subtitle shadow-field outline-none transition-shadow duration-85 ease-in hover:shadow-field-hover focus:shadow-focus", className)} {...props} />
     </div>
   )
 }

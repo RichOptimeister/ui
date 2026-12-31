@@ -36,7 +36,7 @@ function ListRow({
       aria-selected={selected}
       data-slot="list-row"
       className={cn(
-        "group/row flex cursor-pointer items-center border-b border-hairline text-body transition-colors duration-[85ms] ease-in hover:bg-row-hover",
+        "group/row flex cursor-pointer items-center border-b border-hairline text-body transition-colors duration-85 ease-in hover:bg-row-hover",
         selected && "bg-focus/[0.08] hover:bg-focus/[0.1]",
         heights[rowHeight],
         className

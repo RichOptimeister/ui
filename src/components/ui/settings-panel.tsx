@@ -27,7 +27,7 @@ function SettingsPanel({ path = [], title, actions, className, children, ...prop
 
 function SettingsSection({ title, description, className, children, ...props }: Omit<React.ComponentProps<"section">, "title"> & { title?: string; description?: string }) {
   return (
-    <section className={cn("flex flex-col gap-2 border-hairline pt-4 pb-[17px] not-last:border-b", className)} {...props}>
+    <section className={cn("flex flex-col gap-2 border-hairline pt-4 pb-[17px] [&:not(:last-child)]:border-b", className)} {...props}>
       {title && <h3 className="pb-1 text-body font-semibold" style={{ fontFamily: "inherit" }}>{title}</h3>}
       {description && <p className="-mt-1 pb-1 text-[11px] leading-[16.5px] text-ink-muted">{description}</p>}
       {children}

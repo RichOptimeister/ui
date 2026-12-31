@@ -53,7 +53,7 @@ function AttachmentField({
   const [viewing, setViewing] = React.useState<string | null>(null)
   const cards = layout === "cards"
   return (
-    <div data-slot="attachment-field" className={cn("@container flex flex-col gap-2 text-body text-ink", className)} {...props}>
+    <div data-slot="attachment-field" className={cn("[container-type:inline-size] flex flex-col gap-2 text-body text-ink", className)} {...props}>
       {(onAdd || (cards && value.length > 1)) && (
         <div className="flex gap-2">
           {onAdd && <FileButton multiple accept={accept} disabled={disabled || busy} onFiles={(f) => void add(f)} className={cn("self-start", !cards && "h-9 px-3")}><PaperclipIcon />{busy ? "Uploading…" : "Attach file"}</FileButton>}
@@ -67,7 +67,7 @@ function AttachmentField({
       )}
       {error && <p role="alert" className="text-danger">Upload failed: {error}</p>}
       {value.length > 0 && cards && (
-        <ul className="grid gap-4 @lg:grid-cols-2">{value.map((a, i) => <AttachmentCard key={a.id} {...{ a, i, value, onRemove, onRename, onReorder }} onOpen={() => setViewing(a.id)} />)}</ul>
+        <ul className="grid gap-4 [@container_(min-width:32rem)]:grid-cols-2">{value.map((a, i) => <AttachmentCard key={a.id} {...{ a, i, value, onRemove, onRename, onReorder }} onOpen={() => setViewing(a.id)} />)}</ul>
       )}
       {cards && <AttachmentViewer files={value} openId={viewing} onOpenChange={setViewing} onDownload={download} {...{ onRemove, onRename, onReorder }} />}
       {value.length > 0 && !cards && (
@@ -121,7 +121,7 @@ function AttachmentCard({ a, i, onOpen, value, onRemove, onRename, onReorder }: 
         {draft === null
           ? <span title={a.name} className="min-w-0 flex-1 truncate text-[11px] leading-[16.5px] font-medium text-ink-muted">{a.name}</span>
           : <input autoFocus aria-label="File name" value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={rename} onKeyDown={(e) => { if (e.key === "Enter") rename(); if (e.key === "Escape") { e.stopPropagation(); setDraft(null) } }} className="h-[22px] min-w-0 flex-1 rounded-chip px-1 text-[11px] shadow-focus outline-none" />}
-        <span className="flex opacity-0 group-focus-within/file:opacity-100 group-hover/file:opacity-100 pointer-coarse:opacity-100">
+        <span className="flex opacity-0 group-focus-within/file:opacity-100 group-hover/file:opacity-100 [@media(pointer:coarse)]:opacity-100">
           {onRename && <button type="button" aria-label={`Rename ${a.name}`} className={icon} onClick={() => setDraft(a.name)}><PencilSimpleIcon /></button>}
           <button type="button" aria-label={`Download ${a.name}`} className={icon} onClick={() => download(a)}><DownloadSimpleIcon /></button>
           {onRemove && <button type="button" aria-label={`Delete ${a.name}`} className={icon} onClick={() => onRemove(a.id)}><TrashIcon /></button>}

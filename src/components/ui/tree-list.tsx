@@ -47,7 +47,7 @@ function TreeListRow({
       aria-selected={checked === true}
       data-slot="tree-list-row"
       className={cn(
-        "group/row flex h-row items-center border-b border-hairline text-body transition-colors duration-[85ms] ease-in hover:bg-row-hover",
+        "group/row flex h-row items-center border-b border-hairline text-body transition-colors duration-85 ease-in hover:bg-row-hover",
         checked === true && "bg-focus/[0.08] hover:bg-focus/[0.1]",
         className
       )}
@@ -64,7 +64,7 @@ function TreeListRow({
             onClick={() => onExpandedChange?.(!expanded)}
             className="grid size-5 shrink-0 place-content-center rounded-xs text-ink-muted outline-none hover:bg-hover hover:text-ink focus-visible:shadow-focus"
           >
-            <CaretRightIcon size={12} weight="bold" className={cn("transition-transform duration-[85ms] ease-in", expanded && "rotate-90")} />
+            <CaretRightIcon size={12} weight="bold" className={cn("transition-transform duration-85 ease-in", expanded && "rotate-90")} />
           </button>
         ) : (
           <span aria-hidden className="size-5 shrink-0" />

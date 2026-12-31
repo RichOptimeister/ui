@@ -15,7 +15,7 @@ function OptionCard({ hint, className, children, ...props }: React.ComponentProp
       data-slot="option-card"
       className={cn(
         "group/option flex min-h-row w-full items-center gap-3 rounded-control bg-canvas px-3 py-1.5 text-left text-body text-ink shadow-field outline-none",
-        "transition-shadow duration-[85ms] ease-in hover:shadow-field-hover focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-[state=checked]:shadow-focus disabled:cursor-not-allowed disabled:opacity-40",
+        "transition-shadow duration-85 ease-in hover:shadow-field-hover focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-[state=checked]:shadow-focus disabled:cursor-not-allowed disabled:opacity-40",
         className
       )}
       {...props}

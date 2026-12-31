@@ -117,7 +117,7 @@ function TitleBox({ title, onChange }: { title: string; onChange: (title: string
       aria-label="Title"
       onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.blur() } }}
       onBlur={(e) => { const t = e.target.value.trim(); if (t !== title) onChange(t) }}
-      className="block w-[calc(100%-24px)] resize-none field-sizing-content rounded-control bg-canvas px-2 py-1.5 shadow-field outline-none transition-shadow duration-[85ms] ease-in hover:shadow-field-hover focus:shadow-focus"
+      className="block w-[calc(100%-24px)] resize-none [field-sizing:content] rounded-control bg-canvas px-2 py-1.5 shadow-field outline-none transition-shadow duration-85 ease-in hover:shadow-field-hover focus:shadow-focus"
     />
   )
 }

@@ -92,7 +92,7 @@ const chartData = [
   { month: "Jul", orders: 86 }, { month: "Aug", orders: 104 }, { month: "Sep", orders: 92 },
   { month: "Oct", orders: 131 }, { month: "Nov", orders: 118 }, { month: "Dec", orders: 142 },
 ]
-const chartConfig = { orders: { label: "Orders", color: "var(--chart-1)" } } satisfies ChartConfig
+const chartConfig = { orders: { label: "Orders", color: "var(--color-chart-blue)" } } satisfies ChartConfig
 
 function DemoForm() {
   const form = useForm<{ name: string }>({ defaultValues: { name: "" } })

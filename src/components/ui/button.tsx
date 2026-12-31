@@ -8,7 +8,7 @@ import { cn } from "../../lib/utils"
 // Hover: a slightly lighter fill on primary, a very light grey on secondary. Focus: 1px inset + 1px outer blue. Disabled: 50%.
 const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-control text-body outline-none select-none " +
-    "transition-[box-shadow,background-color] duration-[85ms] ease-in " +
+    "transition-[box-shadow,background-color] duration-85 ease-in " +
     "focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-50 " +
     "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
